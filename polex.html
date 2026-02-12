@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pole Information System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: pink;
+            text-align: center;
+        }
+
+        .box {
+            background: white;
+            width: 320px;
+            margin: 50px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        input {
+            width: 90%;
+            padding: 8px;
+            margin: 8px 0;
+        }
+
+        button {
+            padding: 8px 15px;
+            background-color: deeppink;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: hotpink;
+        }
+
+        #searchSection {
+            display: none;
+        }
+
+        #result {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h2>Pole Registration</h2>
+
+    <div id="registerSection">
+        <input type="text" id="pole" placeholder="Enter Pole Number"><br>
+        <input type="text" id="mobile" placeholder="Enter Mobile Number"><br>
+        <input type="text" id="place" placeholder="Enter Place"><br>
+        <button onclick="register()">Register</button>
+    </div>
+
+    <div id="searchSection">
+        <h3>Search Pole</h3>
+        <input type="text" id="searchPole" placeholder="Enter Pole Number"><br>
+        <button onclick="search()">Get Details</button>
+        <p id="result"></p>
+    </div>
+
+</div>
+
+<script>
+
+function register() {
+    var pole = document.getElementById("pole").value;
+    var mobile = document.getElementById("mobile").value;
+    var place = document.getElementById("place").value;
+
+    if(pole=="" || mobile=="" || place=="") {
+        alert("Please fill all details");
+        return;
+    }
+
+    localStorage.setItem("pole", pole);
+    localStorage.setItem("mobile", mobile);
+    localStorage.setItem("place", place);
+
+    alert("Registration Successful!");
+
+    document.getElementById("registerSection").style.display = "none";
+    document.getElementById("searchSection").style.display = "block";
+}
+
+function search() {
+    var searchPole = document.getElementById("searchPole").value;
+    var savedPole = localStorage.getItem("pole");
+
+    if(searchPole == savedPole) {
+        document.getElementById("result").innerHTML =
+        "Pole Number: " + savedPole +
+        "<br>Mobile Number: " + localStorage.getItem("mobile") +
+        "<br>Place: " + localStorage.getItem("place");
+    } else {
+        document.getElementById("result").innerHTML = "Pole Not Found ❌";
+    }
+}
+
+</script>
+
+</body>
+</html>
